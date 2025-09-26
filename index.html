@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Unit Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .converter-box {
+      display: inline-block;
+      border: 1px solid #ccc;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    .row {
+      margin: 15px 0;
+    }
+
+    select, input {
+      padding: 5px;
+      width: 100px;
+    }
+
+    .formula {
+      margin-top: 20px;
+      font-style: italic;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Unit Converter</h1>
+
+  <div class="converter-box">
+    <h3>Converter</h3>
+    <div class="row">Length</div>
+
+    <div class="row">
+      <input type="number" id="inputValue" value="10">
+      <select id="fromUnit">
+        <option value="cm">cm</option>
+        <option value="meter">meter</option>
+        <option value="km">km</option>
+        <option value="inch">inch</option>
+        <option value="foot">foot</option>
+      </select>
+
+      <span> = </span>
+
+      <input type="text" id="outputValue" readonly>
+      <select id="toUnit">
+        <option value="cm">cm</option>
+        <option value="meter">meter</option>
+        <option value="km">km</option>
+        <option value="inch">inch</option>
+        <option value="foot">foot</option>
+      </select>
+    </div>
+
+    <div class="formula" id="formula">Formula will appear here...</div>
+  </div>
+
+  <script>
+    const factors = {
+      cm: 0.01,
+      meter: 1,
+      km: 1000,
+      inch: 0.0254,
+      foot: 0.3048
+    };
+
+    function convert() {
+      const input = parseFloat(document.getElementById("inputValue").value);
+      const from = document.getElementById("fromUnit").value;
+      const to = document.getElementById("toUnit").value;
+
+      if (isNaN(input)) return;
+
+      const inMeters = input * factors[from];
+      const result = inMeters / factors[to];
+
+      document.getElementById("outputValue").value = result.toFixed(4);
+      const formula = `1 ${from} = ${(factors[from] / factors[to]).toFixed(6)} ${to}`;
+      document.getElementById("formula").innerText = formula;
+    }
+
+    document.getElementById("inputValue").addEventListener("input", convert);
+    document.getElementById("fromUnit").addEventListener("change", convert);
+    document.getElementById("toUnit").addEventListener("change", convert);
+
+    window.onload = convert;
+  </script>
+
+</body>
+</html>
